@@ -1,0 +1,93 @@
+@page
+@model TodoApp.Pages.CreateModel
+@{
+    ViewData["Title"] = "Add New Task";
+}
+
+<div class="form-page-wrapper">
+    <div class="form-card">
+        <div class="form-card-header">
+            <div class="form-icon">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <div>
+                <h2 class="form-title">@ViewData["Title"]</h2>
+                <p class="form-subtitle">Fill in the details below to add a new task to your list.</p>
+            </div>
+        </div>
+
+        <form method="post" class="task-form" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-3"></div>
+
+            <!-- Title -->
+            <div class="form-group mb-4">
+                <label asp-for="NewItem.Title" class="form-label-custom">
+                    <i class="fas fa-heading me-2 text-accent"></i>Task Title
+                    <span class="required-star">*</span>
+                </label>
+                <input asp-for="NewItem.Title"
+                       class="form-control-custom"
+                       placeholder="e.g. Finish project report..."
+                       id="taskTitle" />
+                <span asp-validation-for="NewItem.Title" class="validation-msg"></span>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group mb-4">
+                <label asp-for="NewItem.Description" class="form-label-custom">
+                    <i class="fas fa-align-left me-2 text-accent"></i>Description
+                    <span class="optional-tag">Optional</span>
+                </label>
+                <textarea asp-for="NewItem.Description"
+                          class="form-control-custom"
+                          rows="4"
+                          placeholder="Add more details about this task..."
+                          id="taskDescription"></textarea>
+                <span asp-validation-for="NewItem.Description" class="validation-msg"></span>
+            </div>
+
+            <!-- Priority -->
+            <div class="form-group mb-5">
+                <label class="form-label-custom">
+                    <i class="fas fa-signal me-2 text-accent"></i>Priority
+                    <span class="required-star">*</span>
+                </label>
+                <div class="priority-selector" id="prioritySelector">
+                    <label class="priority-option low">
+                        <input type="radio" asp-for="NewItem.Priority" value="Low" id="priorityLow" />
+                        <span class="priority-btn">
+                            <i class="fas fa-arrow-down me-1"></i>Low
+                        </span>
+                    </label>
+                    <label class="priority-option medium">
+                        <input type="radio" asp-for="NewItem.Priority" value="Medium" id="priorityMedium" checked />
+                        <span class="priority-btn">
+                            <i class="fas fa-minus me-1"></i>Medium
+                        </span>
+                    </label>
+                    <label class="priority-option high">
+                        <input type="radio" asp-for="NewItem.Priority" value="High" id="priorityHigh" />
+                        <span class="priority-btn">
+                            <i class="fas fa-arrow-up me-1"></i>High
+                        </span>
+                    </label>
+                </div>
+                <span asp-validation-for="NewItem.Priority" class="validation-msg"></span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <a asp-page="/Index" class="btn-secondary-action">
+                    <i class="fas fa-arrow-left me-2"></i>Cancel
+                </a>
+                <button type="submit" class="btn-primary-action" id="submitBtn">
+                    <i class="fas fa-plus me-2"></i>Add Task
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

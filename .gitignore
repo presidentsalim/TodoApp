@@ -1,0 +1,17 @@
+## ASP.NET Core & Visual Studio
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+*.user
+*.userossc
+*.sln.docstates
+
+## Entity Framework Core / SQLite
+*.db
+*.db-shm
+*.db-wal
+
+## Logs & Temp
+*.log
+.gemini/

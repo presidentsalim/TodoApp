@@ -1,0 +1,76 @@
+@page "{id:int}"
+@model TodoApp.Pages.DeleteModel
+@{
+    ViewData["Title"] = "Delete Task";
+}
+
+<div class="form-page-wrapper">
+    <div class="form-card delete-card">
+        <div class="form-card-header">
+            <div class="form-icon delete-icon">
+                <i class="fas fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h2 class="form-title">Confirm Deletion</h2>
+                <p class="form-subtitle">This action cannot be undone. Please review the task below.</p>
+            </div>
+        </div>
+
+        <!-- Task Preview -->
+        <div class="delete-preview">
+            <div class="delete-preview-header">
+                <span class="priority-badge @Model.ItemToDelete!.PriorityBadgeClass">
+                    <i class="@Model.ItemToDelete.PriorityIcon me-1"></i>
+                    @Model.ItemToDelete.Priority
+                </span>
+                @if (Model.ItemToDelete.IsCompleted)
+                {
+                    <span class="status-chip completed-chip">
+                        <i class="fas fa-check me-1"></i>Completed
+                    </span>
+                }
+                else
+                {
+                    <span class="status-chip active-chip">
+                        <i class="fas fa-circle-dot me-1"></i>Active
+                    </span>
+                }
+            </div>
+
+            <h4 class="delete-task-title @(Model.ItemToDelete.IsCompleted ? "text-strikethrough" : "")">
+                @Model.ItemToDelete.Title
+            </h4>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ItemToDelete.Description))
+            {
+                <p class="delete-task-desc">@Model.ItemToDelete.Description</p>
+            }
+
+            <div class="delete-task-meta">
+                <span><i class="far fa-calendar me-1"></i>Created: @Model.ItemToDelete.CreatedAt.ToLocalTime().ToString("MMMM dd, yyyy")</span>
+                @if (Model.ItemToDelete.CompletedAt.HasValue)
+                {
+                    <span><i class="fas fa-check-circle me-1"></i>Completed: @Model.ItemToDelete.CompletedAt.Value.ToLocalTime().ToString("MMMM dd, yyyy")</span>
+                }
+            </div>
+        </div>
+
+        <!-- Warning -->
+        <div class="delete-warning">
+            <i class="fas fa-circle-exclamation me-2"></i>
+            You are about to permanently delete this task. This cannot be recovered.
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+            <a asp-page="/Index" class="btn-secondary-action">
+                <i class="fas fa-arrow-left me-2"></i>Keep Task
+            </a>
+            <form method="post">
+                <button type="submit" class="btn-danger-action" id="confirmDeleteBtn">
+                    <i class="fas fa-trash me-2"></i>Yes, Delete It
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

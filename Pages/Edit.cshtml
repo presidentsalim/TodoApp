@@ -1,0 +1,102 @@
+@page "{id:int}"
+@model TodoApp.Pages.EditModel
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="form-page-wrapper">
+    <div class="form-card">
+        <div class="form-card-header">
+            <div class="form-icon edit-icon">
+                <i class="fas fa-pen-to-square"></i>
+            </div>
+            <div>
+                <h2 class="form-title">@ViewData["Title"]</h2>
+                <p class="form-subtitle">Update the task details below.</p>
+            </div>
+        </div>
+
+        <form method="post" class="task-form" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-3"></div>
+
+            <input type="hidden" asp-for="EditItem.Id" />
+
+            <!-- Title -->
+            <div class="form-group mb-4">
+                <label asp-for="EditItem.Title" class="form-label-custom">
+                    <i class="fas fa-heading me-2 text-accent"></i>Task Title
+                    <span class="required-star">*</span>
+                </label>
+                <input asp-for="EditItem.Title"
+                       class="form-control-custom"
+                       placeholder="Task title..."
+                       id="editTitle" />
+                <span asp-validation-for="EditItem.Title" class="validation-msg"></span>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group mb-4">
+                <label asp-for="EditItem.Description" class="form-label-custom">
+                    <i class="fas fa-align-left me-2 text-accent"></i>Description
+                    <span class="optional-tag">Optional</span>
+                </label>
+                <textarea asp-for="EditItem.Description"
+                          class="form-control-custom"
+                          rows="4"
+                          placeholder="Task description..."
+                          id="editDescription"></textarea>
+                <span asp-validation-for="EditItem.Description" class="validation-msg"></span>
+            </div>
+
+            <!-- Priority -->
+            <div class="form-group mb-4">
+                <label class="form-label-custom">
+                    <i class="fas fa-signal me-2 text-accent"></i>Priority
+                    <span class="required-star">*</span>
+                </label>
+                <div class="priority-selector" id="prioritySelector">
+                    <label class="priority-option low">
+                        <input type="radio" asp-for="EditItem.Priority" value="Low" id="editPriorityLow" />
+                        <span class="priority-btn"><i class="fas fa-arrow-down me-1"></i>Low</span>
+                    </label>
+                    <label class="priority-option medium">
+                        <input type="radio" asp-for="EditItem.Priority" value="Medium" id="editPriorityMedium" />
+                        <span class="priority-btn"><i class="fas fa-minus me-1"></i>Medium</span>
+                    </label>
+                    <label class="priority-option high">
+                        <input type="radio" asp-for="EditItem.Priority" value="High" id="editPriorityHigh" />
+                        <span class="priority-btn"><i class="fas fa-arrow-up me-1"></i>High</span>
+                    </label>
+                </div>
+                <span asp-validation-for="EditItem.Priority" class="validation-msg"></span>
+            </div>
+
+            <!-- Completed Status -->
+            <div class="form-group mb-5">
+                <div class="toggle-row">
+                    <label class="form-label-custom mb-0">
+                        <i class="fas fa-circle-check me-2 text-accent"></i>Mark as Completed
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" asp-for="EditItem.IsCompleted" id="editCompleted" />
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <a asp-page="/Index" class="btn-secondary-action">
+                    <i class="fas fa-arrow-left me-2"></i>Cancel
+                </a>
+                <button type="submit" class="btn-primary-action" id="saveBtn">
+                    <i class="fas fa-floppy-disk me-2"></i>Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

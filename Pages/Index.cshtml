@@ -1,0 +1,164 @@
+@page
+@model TodoApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "My Tasks";
+}
+
+<!-- Hero Stats Bar -->
+<div class="stats-bar mb-4">
+    <div class="stat-card">
+        <div class="stat-icon total"><i class="fas fa-tasks"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">@ViewData["TotalCount"]</span>
+            <span class="stat-label">Total Tasks</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon pending"><i class="fas fa-clock"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">@ViewData["PendingCount"]</span>
+            <span class="stat-label">In Progress</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon done"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+            <span class="stat-number">@ViewData["CompletedCount"]</span>
+            <span class="stat-label">Completed</span>
+        </div>
+    </div>
+    <div class="stat-card progress-card">
+        <div class="stat-label mb-1">Overall Progress</div>
+        <div class="progress-bar-wrapper">
+            <div class="progress-track">
+                <div class="progress-fill" style="width: @ViewData["ProgressPercent"]%"></div>
+            </div>
+            <span class="progress-text">@ViewData["ProgressPercent"]%</span>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Tabs + Add Button -->
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div class="filter-tabs">
+        <a href="?filter=all"
+           class="filter-tab @(Model.CurrentFilter == "all" ? "active" : "")">
+            <i class="fas fa-border-all me-1"></i> All
+            <span class="filter-badge">@ViewData["TotalCount"]</span>
+        </a>
+        <a href="?filter=active"
+           class="filter-tab @(Model.CurrentFilter == "active" ? "active" : "")">
+            <i class="fas fa-circle-dot me-1"></i> Active
+            <span class="filter-badge">@ViewData["PendingCount"]</span>
+        </a>
+        <a href="?filter=completed"
+           class="filter-tab @(Model.CurrentFilter == "completed" ? "active" : "")">
+            <i class="fas fa-circle-check me-1"></i> Completed
+            <span class="filter-badge">@ViewData["CompletedCount"]</span>
+        </a>
+    </div>
+    <a asp-page="/Create" class="btn-add-task">
+        <i class="fas fa-plus me-2"></i>Add Task
+    </a>
+</div>
+
+<!-- Task List -->
+@if (!Model.TodoItems.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">
+            <i class="fas fa-clipboard-list"></i>
+        </div>
+        <h3>No tasks found</h3>
+        <p>
+            @if (Model.CurrentFilter == "completed")
+            {
+                <text>No completed tasks yet. Keep working! 💪</text>
+            }
+            else if (Model.CurrentFilter == "active")
+            {
+                <text>All caught up! No active tasks remaining. 🎉</text>
+            }
+            else
+            {
+                <text>Your to-do list is empty. Add your first task to get started!</text>
+            }
+        </p>
+        @if (Model.CurrentFilter == "all")
+        {
+            <a asp-page="/Create" class="btn-add-task mt-2">
+                <i class="fas fa-plus me-2"></i>Create First Task
+            </a>
+        }
+    </div>
+}
+else
+{
+    <div class="task-grid">
+        @foreach (var item in Model.TodoItems)
+        {
+            <div class="task-card @(item.IsCompleted ? "completed" : "") priority-@item.Priority.ToLower()">
+                <div class="task-card-header">
+                    <span class="priority-badge @item.PriorityBadgeClass">
+                        <i class="@item.PriorityIcon me-1"></i>@item.Priority
+                    </span>
+                    <span class="task-date">
+                        <i class="far fa-calendar me-1"></i>
+                        @item.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")
+                    </span>
+                </div>
+
+                <div class="task-card-body">
+                    <h5 class="task-title @(item.IsCompleted ? "text-strikethrough" : "")">
+                        @item.Title
+                    </h5>
+                    @if (!string.IsNullOrWhiteSpace(item.Description))
+                    {
+                        <p class="task-description">@item.Description</p>
+                    }
+                </div>
+
+                @if (item.IsCompleted && item.CompletedAt.HasValue)
+                {
+                    <div class="task-completed-info">
+                        <i class="fas fa-check-circle me-1"></i>
+                        Completed @item.CompletedAt.Value.ToLocalTime().ToString("MMM dd, yyyy 'at' h:mm tt")
+                    </div>
+                }
+
+                <div class="task-card-footer">
+                    @if (!item.IsCompleted)
+                    {
+                        <form method="post" asp-page-handler="Complete" class="d-inline">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn-task-action complete"
+                                    title="Mark as complete">
+                                <i class="fas fa-check"></i> Complete
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form method="post" asp-page-handler="Undo" class="d-inline">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn-task-action undo"
+                                    title="Mark as incomplete">
+                                <i class="fas fa-rotate-left"></i> Undo
+                            </button>
+                        </form>
+                    }
+
+                    <a asp-page="/Edit" asp-route-id="@item.Id"
+                       class="btn-task-action edit" title="Edit task">
+                        <i class="fas fa-pen"></i> Edit
+                    </a>
+
+                    <a asp-page="/Delete" asp-route-id="@item.Id"
+                       class="btn-task-action delete" title="Delete task">
+                        <i class="fas fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+}
